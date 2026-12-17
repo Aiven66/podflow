@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PodFlow · 把一次对话，做成能发布的一集</title>
-<meta name="description" content="PodFlow 是端侧 AI 播客工作台：降噪、人声美化、多音轨剪辑、网感模板与一键导出，全部在手机本地完成。" />
+<title>声作 SONAIVO · 让每一种声音，都成为作品。</title>
+<meta name="description" content="声作 SONAIVO 是端侧 AI 播客工作室：降噪、人声美化、多音轨剪辑、网感模板与一键导出，全部在手机本地完成。" />
 <style>
   :root{
     --void:#04070A;
@@ -36,6 +36,17 @@
   ::selection{background:var(--mint);color:var(--ink)}
   a{color:inherit;text-decoration:none}
   em{font-style:normal}
+
+  /* 英文排版 */
+  html[lang="en"]{
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:"Helvetica Neue","Inter",-apple-system,Arial,sans-serif;
+  }
+  html[lang="en"] h1{font-size:clamp(32px,4.3vw,62px);line-height:1.06;letter-spacing:-.01em}
+  html[lang="en"] .sec-title{font-size:clamp(30px,3.7vw,50px)}
+  html[lang="en"] .brand b{letter-spacing:.2em}
+  html[lang="en"] .band-track span{font-size:21px}
+  html[lang="en"] .value h3,html[lang="en"] .step h3,html[lang="en"] .tpl h3{letter-spacing:0}
 
   /* ── 背景层：光晕 / 网格 / 颗粒 / 暗角 ───────────── */
   .atmos{position:fixed;inset:0;pointer-events:none;z-index:0}
@@ -96,6 +107,14 @@
   .nav-links a:after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:1px;
     background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
   .nav-links a:hover:after{transform:scaleX(1)}
+  .nav-right{display:flex;align-items:center;gap:11px;flex:none}
+  .lang{display:flex;align-items:center;gap:2px;padding:3px;border-radius:10px;
+    border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .lang button{appearance:none;border:0;background:none;cursor:pointer;color:var(--faint);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;line-height:1;
+    padding:7px 8px;border-radius:7px;transition:color .25s,background .25s}
+  .lang button:hover{color:var(--text)}
+  .lang button.on{background:rgba(59,232,200,.16);color:var(--mint)}
   .nav-cta{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 19px;border-radius:12px;
     background:var(--mint);color:var(--ink)!important;font-size:12.5px;font-weight:700;
     box-shadow:0 12px 44px rgba(59,232,200,.26);transition:transform .3s var(--ease),box-shadow .3s}
@@ -108,7 +127,7 @@
   .mobile-menu a:last-child{border-bottom:none;color:var(--mint)}
 
   /* 左侧竖排刊头 */
-  .rail{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:30;
+  .rail{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:2;
     writing-mode:vertical-rl;font-family:var(--mono);font-size:8.5px;letter-spacing:.42em;
     color:rgba(255,255,255,.22);pointer-events:none}
   @media (max-width:1180px){.rail{display:none}}
@@ -233,15 +252,20 @@
   .ft2{bottom:86px;left:-30px;animation:float 10s ease-in-out infinite 1.2s}
 
   /* 斜切滚动带 */
-  .band{position:relative;margin:56px 0 0;width:106vw;margin-left:-3vw;
+  .band{position:relative;z-index:35;margin:56px 0 0;width:106vw;margin-left:-3vw;
     transform:rotate(-1.4deg);overflow:hidden;padding:15px 0;
     border-top:1px solid rgba(59,232,200,.2);border-bottom:1px solid rgba(59,232,200,.2);
-    background:linear-gradient(90deg,rgba(59,232,200,.11),rgba(59,232,200,.02) 38%,rgba(59,232,200,.09));}
-  .band-track{display:flex;gap:38px;white-space:nowrap;width:max-content;
+    background:
+      linear-gradient(90deg,rgba(59,232,200,.13),rgba(59,232,200,.03) 38%,rgba(59,232,200,.11)),
+      #060B0A;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 11%,#000 89%,transparent 100%)}
+  .band-track{display:flex;align-items:center;gap:38px;white-space:nowrap;width:max-content;
     animation:scroll 38s linear infinite}
   .band-track span{font-family:var(--serif);font-size:23px;letter-spacing:.06em;color:#DCEAE6;
-    display:flex;align-items:center;gap:38px}
-  .band-track span:after{content:"◇";font-family:var(--sans);font-size:10px;color:rgba(59,232,200,.6)}
+    display:flex;align-items:center;gap:38px;line-height:1.35;white-space:nowrap}
+  .band-track span:after{content:"◇";font-family:var(--sans);font-size:10px;line-height:1;
+    color:rgba(59,232,200,.6);flex:none}
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   .hero-strip{display:flex;align-items:center;gap:30px;padding:26px 0 0;flex-wrap:wrap;
@@ -475,6 +499,7 @@
     .wrap{padding:0 20px}
     section{padding:84px 0}
     h1{font-size:40px;margin-top:24px}
+    html[lang="en"] h1{font-size:32px}
     .h1-note{display:none}
     .sec-title{font-size:28px}
     .hero-sub{font-size:13.5px;margin-top:24px}
@@ -492,6 +517,7 @@
     .float-tag{display:none}
     .band{padding:11px 0}
     .band-track span{font-size:17px;gap:26px}
+    html[lang="en"] .band-track span{font-size:16px}
     .hero-strip{gap:16px;font-size:8px;padding-top:22px}
     .scroll-cue{display:none}
     .sec-ghost{font-size:120px;top:-8px;right:-4px;opacity:.45}
@@ -521,9 +547,12 @@
     .brand{flex:1;min-width:0}
     .brand b{font-size:12px;letter-spacing:.26em}
     .brand small{display:none}
-    .nav-cta{margin-left:auto;height:36px;padding:0 14px;font-size:11.5px;flex:none}
+    .nav-right{gap:7px}
+    .lang{padding:2px}
+    .lang button{padding:6px 6px;font-size:9px}
+    .nav-cta{margin-left:0;height:36px;padding:0 12px;font-size:11.5px;flex:none}
     .nav-cta svg{display:none}
-    .burger{display:flex;flex:none}
+    .burger{display:flex;flex:none;width:36px;height:36px}
     .foot-word{font-size:64px;margin-top:26px}
     footer{padding-top:40px}
   }
@@ -539,33 +568,39 @@
 <div class="spotlight" id="spot"></div>
 <div class="grain"></div>
 <div class="progress"><i id="prog"></i></div>
-<div class="rail">PODFLOW · AI PODCAST STUDIO · ON DEVICE</div>
+<div class="rail" data-en="SONAIVO · AI PODCAST STUDIO · ON DEVICE">声作 SONAIVO · AI 播客工作室 · 端侧运行</div>
 
 <header id="hdr">
   <div class="wrap nav">
     <a class="brand" href="#top">
       <span class="mark"><i></i><i></i><i></i><i></i><i></i></span>
-      <span><b>PODFLOW</b><small>AI PODCAST STUDIO</small></span>
+      <span><b data-en="SONAIVO">声作</b><small data-en="AI PODCAST STUDIO">AI 播客工作室</small></span>
     </a>
     <nav class="nav-links">
-      <a href="#value"><span>01</span>核心价值</a>
-      <a href="#features"><span>02</span>功能</a>
-      <a href="#templates"><span>03</span>网感模板</a>
-      <a href="#flow"><span>04</span>创作流程</a>
+      <a href="#value"><span>01</span><em data-en="Core Value">核心价值</em></a>
+      <a href="#features"><span>02</span><em data-en="Features">功能</em></a>
+      <a href="#templates"><span>03</span><em data-en="Templates">网感模板</em></a>
+      <a href="#flow"><span>04</span><em data-en="Workflow">创作流程</em></a>
     </nav>
-    <a class="nav-cta" href="https://github.com/Aiven66/podflow/releases/download/v1.0.0/PodFlow-v1.0-release.apk" download>下载 App
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7m0 0L3 5m3 3 3-3M2 11h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <button class="burger" id="burger" aria-label="打开菜单">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </button>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="切换语言 / Switch language">
+        <button type="button" data-set-lang="zh" class="on">中</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+      <a class="nav-cta" href="https://github.com/Aiven66/podflow/releases/download/v1.3.0/SONAIVO-v1.3.0-release.apk" download><span data-en="Download App">下载 App</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7m0 0L3 5m3 3 3-3M2 11h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="burger" id="burger" aria-label="打开菜单">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
   <div class="wrap mobile-menu" id="mobileMenu">
-    <a href="#value"><span>核心价值</span><span>01</span></a>
-    <a href="#features"><span>功能</span><span>02</span></a>
-    <a href="#templates"><span>网感模板</span><span>03</span></a>
-    <a href="#flow"><span>创作流程</span><span>04</span></a>
-    <a href="https://github.com/Aiven66/podflow/releases/download/v1.0.0/PodFlow-v1.0-release.apk" download><span>下载 Android 版</span><span>APK</span></a>
+    <a href="#value"><span data-en="Core Value">核心价值</span><span>01</span></a>
+    <a href="#features"><span data-en="Features">功能</span><span>02</span></a>
+    <a href="#templates"><span data-en="Templates">网感模板</span><span>03</span></a>
+    <a href="#flow"><span data-en="Workflow">创作流程</span><span>04</span></a>
+    <a href="https://github.com/Aiven66/podflow/releases/download/v1.3.0/SONAIVO-v1.3.0-release.apk" download><span data-en="Download for Android">下载 Android 版</span><span>APK</span></a>
   </div>
 </header>
 
@@ -574,24 +609,24 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div class="kicker"><i class="pulse-dot"></i>Podcast, made on device</div>
+        <div class="kicker"><i class="pulse-dot"></i><span data-en="Create Your Sound.">让每一种声音，都成为作品。</span></div>
         <h1>
-          <span>把一次对话</span>
-          <span>做成<em>能发布</em>的</span>
-          <span>一集<i class="end-dot">。</i><b class="h1-note">ONE TAKE →<br/>ONE EPISODE</b></span>
+          <span data-en="Turn a conversation">把一次对话</span>
+          <span data-en="into an <em>episode</em>">做成<em>能发布</em>的</span>
+          <span data-en="ready to ship<i class='end-dot'>.</i><b class='h1-note'>ONE TAKE →<br/>ONE EPISODE</b>">一集<i class="end-dot">。</i><b class="h1-note">ONE TAKE →<br/>ONE EPISODE</b></span>
         </h1>
-        <p class="hero-sub">PodFlow 是端侧 AI 播客工作台。降噪、人声美化、多音轨剪辑、网感模板与响度导出，全部在手机本地完成——你的声音，不需要上传。</p>
+        <p class="hero-sub" data-en="SONAIVO is an on-device AI podcast studio. Denoise, voice polish, multi-track editing, signature templates and loudness-normalized export — all on your phone. Your voice never leaves it.">声作 SONAIVO 是端侧 AI 播客工作室。降噪、人声美化、多音轨剪辑、网感模板与响度导出，全部在手机本地完成——你的声音，不需要上传。</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="https://github.com/Aiven66/podflow/releases/download/v1.0.0/PodFlow-v1.0-release.apk" download>
-            下载 Android 版
+          <a class="btn-primary" href="https://github.com/Aiven66/podflow/releases/download/v1.3.0/SONAIVO-v1.3.0-release.apk" download>
+            <span data-en="Download for Android">下载 Android 版</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8m0 0L3.5 5.5M7 9l3.5-3.5M2 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn-ghost" href="#features">看看它怎么工作 ↓</a>
+          <a class="btn-ghost" href="#features"><span data-en="See how it works ↓">看看它怎么工作 ↓</span></a>
         </div>
         <div class="hero-meta">
-          <span><i></i>端侧处理 · 无需上传</span>
+          <span><i></i><span data-en="On-device · No upload">端侧处理 · 无需上传</span></span>
           <span><i></i>Android 9.0+</span>
-          <span><i></i>v1.0 · 正式版 · APK 115 MB</span>
+          <span><i></i><span data-en="v1.3.0 · Stable · APK 115 MB">v1.3.0 · 正式版 · APK 115 MB</span></span>
         </div>
       </div>
 
@@ -603,11 +638,11 @@
           <div class="phone">
             <div class="screen">
               <div class="notch"></div>
-              <div class="status"><span>9:41</span><span>PODFLOW · 本地</span></div>
+              <div class="status"><span>9:41</span><span data-en="SONAIVO · Local">声作 · 本地</span></div>
               <div class="app-head">
                 <div>
-                  <div class="app-title">第 02 期 · 深夜漫谈</div>
-                  <div style="font-family:var(--mono);font-size:6px;color:#5E6A67;letter-spacing:.1em;margin-top:3px">29.6s · 已应用「深夜漫谈」</div>
+                  <div class="app-title" data-en="EP. 02 · Late Night Talk">第 02 期 · 深夜漫谈</div>
+                  <div style="font-family:var(--mono);font-size:6px;color:#5E6A67;letter-spacing:.1em;margin-top:3px" data-en="29.6s · Template: Late Night Talk">29.6s · 已应用「深夜漫谈」</div>
                 </div>
                 <span class="app-tag">−16 LUFS</span>
               </div>
@@ -616,41 +651,41 @@
                 <div class="time-row"><span>00:12</span><span>00:29</span></div>
               </div>
               <div class="lane">
-                <div class="lane-label">人声 · VOICE</div>
+                <div class="lane-label" data-en="VOICE · TRACK 1">人声 · VOICE</div>
                 <div class="lane-track"><div class="clip voice"></div></div>
               </div>
               <div class="lane">
-                <div class="lane-label">音乐 · MUSIC</div>
+                <div class="lane-label" data-en="MUSIC · TRACK 2">音乐 · MUSIC</div>
                 <div class="lane-track"><div class="clip music"></div></div>
               </div>
               <div class="lane">
-                <div class="lane-label">附加 · EXTRA</div>
+                <div class="lane-label" data-en="EXTRA · TRACK 3">附加 · EXTRA</div>
                 <div class="lane-track"><div class="clip extra"></div></div>
               </div>
               <div class="tools">
-                <div class="tool on">分割</div>
-                <div class="tool">音乐</div>
-                <div class="tool">降噪</div>
-                <div class="tool">美化</div>
-                <div class="tool">导出</div>
+                <div class="tool on" data-en="Split">分割</div>
+                <div class="tool" data-en="Music">音乐</div>
+                <div class="tool" data-en="Denoise">降噪</div>
+                <div class="tool" data-en="Polish">美化</div>
+                <div class="tool" data-en="Export">导出</div>
               </div>
             </div>
           </div>
         </div>
-        <div class="float-tag ft1"><span class="tag-n">01</span><div><b>端侧降噪 100%</b><span>NO CLOUD · NO UPLOAD</span></div></div>
-        <div class="float-tag ft2"><span class="tag-n">02</span><div><b>6 套网感模板</b><span>ONE TAP TO APPLY</span></div></div>
+        <div class="float-tag ft1"><span class="tag-n">01</span><div><b data-en="100% on-device">端侧降噪 100%</b><span>NO CLOUD · NO UPLOAD</span></div></div>
+        <div class="float-tag ft2"><span class="tag-n">02</span><div><b data-en="6 signature templates">6 套网感模板</b><span>ONE TAP TO APPLY</span></div></div>
       </div>
     </div>
 
     <div class="band">
       <div class="band-track">
-        <span>端侧降噪</span><span>人声美化</span><span>多音轨剪辑</span><span>文字快剪</span><span>爆点前置</span><span>网感模板</span><span>响度标准化</span><span>一键导出</span>
-        <span>端侧降噪</span><span>人声美化</span><span>多音轨剪辑</span><span>文字快剪</span><span>爆点前置</span><span>网感模板</span><span>响度标准化</span><span>一键导出</span>
+        <span data-en="On-device denoise">端侧降噪</span><span data-en="Voice polish">人声美化</span><span data-en="Multi-track edit">多音轨剪辑</span><span data-en="Text-based cutting">文字快剪</span><span data-en="Hook first">爆点前置</span><span data-en="Signature templates">网感模板</span><span data-en="Loudness normalizing">响度标准化</span><span data-en="One-tap export">一键导出</span>
+        <span data-en="On-device denoise">端侧降噪</span><span data-en="Voice polish">人声美化</span><span data-en="Multi-track edit">多音轨剪辑</span><span data-en="Text-based cutting">文字快剪</span><span data-en="Hook first">爆点前置</span><span data-en="Signature templates">网感模板</span><span data-en="Loudness normalizing">响度标准化</span><span data-en="One-tap export">一键导出</span>
       </div>
     </div>
 
     <div class="wrap hero-strip">
-      <span>6 套网感模板</span><span>5 条附加音轨</span><span>−16 LUFS 输出</span><span>0 云端上传</span>
+      <span data-en="6 signature templates">6 套网感模板</span><span data-en="5 extra tracks">5 条附加音轨</span><span data-en="−16 LUFS output">−16 LUFS 输出</span><span data-en="0 cloud uploads">0 云端上传</span>
       <a class="scroll-cue" href="#value">SCROLL ↓</a>
     </div>
   </section>
@@ -662,40 +697,40 @@
       <div class="sec-head">
         <div>
           <div class="sec-kicker">01 / Core Value</div>
-          <h2 class="sec-title">不是加个滤镜，<br/>而是重做整条声音流水线。</h2>
+          <h2 class="sec-title" data-en="Not a filter —<br/>a rebuilt audio pipeline.">不是加个滤镜，<br/>而是重做整条声音流水线。</h2>
         </div>
-        <p class="sec-desc">从解码、降噪、压缩、混音到响度，PodFlow 把一整套录音棚工序放进手机，并且每一步都在本地完成。</p>
+        <p class="sec-desc" data-en="From decoding to denoise, compression, mixing and loudness, SONAIVO puts a full studio chain into your phone — every step computed locally.">从解码、降噪、压缩、混音到响度，声作把一整套录音棚工序放进手机，并且每一步都在本地完成。</p>
       </div>
 
       <div class="values">
         <div class="value">
           <div class="v-num">01</div>
-          <h3>全链路端侧<br/>声音不留设备</h3>
-          <p>解码、降噪、EQ、压缩、停顿裁剪、混音、响度归一，全部在本机计算。没有上传进度条，也没有云端等待。</p>
+          <h3 data-en="Fully on-device.<br/>Audio never leaves.">全链路端侧<br/>声音不留设备</h3>
+          <p data-en="Decoding, denoise, EQ, compression, pause trimming, mixing and loudness — all computed on your phone. No upload bar, no cloud wait.">解码、降噪、EQ、压缩、停顿裁剪、混音、响度归一，全部在本机计算。没有上传进度条，也没有云端等待。</p>
           <div class="mini" id="mini1"></div>
           <div class="foot">ON-DEVICE ENGINE</div>
         </div>
         <div class="value">
           <div class="v-num">02</div>
-          <h3>像剪视频一样<br/>剪一集播客</h3>
-          <p>人声、音乐、附加音频分轨呈现，拖动改位置、双端裁剪、播放头分割、说话时音乐自动避让。</p>
+          <h3 data-en="Edit a podcast<br/>like a video.">像剪视频一样<br/>剪一集播客</h3>
+          <p data-en="Voice, music and extra audio on separate lanes: drag to move, trim both ends, split at the playhead, and music ducks under speech.">人声、音乐、附加音频分轨呈现，拖动改位置、双端裁剪、播放头分割、说话时音乐自动避让。</p>
           <div class="mini" id="mini2"></div>
           <div class="foot">MULTI-TRACK TIMELINE</div>
         </div>
         <div class="value">
           <div class="v-num">03</div>
-          <h3>打开就有网感<br/>不用从零调参数</h3>
-          <p>参考代表性播客的声音气质，6 套模板一次性完成人声处理、背景铺底、片头转场与收尾。</p>
+          <h3 data-en="Open it, already polished.<br/>No parameter hunting.">打开就有网感<br/>不用从零调参数</h3>
+          <p data-en="Six templates modeled on real podcasts handle voice processing, music bed, intro transition and ending in one tap.">参考代表性播客的声音气质，6 套模板一次性完成人声处理、背景铺底、片头转场与收尾。</p>
           <div class="mini" id="mini3"></div>
           <div class="foot">6 PODCAST TEMPLATES</div>
         </div>
       </div>
 
       <div class="stats">
-        <div class="stat"><b>6<small>套</small></b><span>网感模板，一键应用</span></div>
-        <div class="stat"><b>5<small>条</small></b><span>附加音轨，自由叠加</span></div>
-        <div class="stat"><b>−16<small>LUFS</small></b><span>播客标准响度输出</span></div>
-        <div class="stat"><b>0<small>上传</small></b><span>音频始终留在本机</span></div>
+        <div class="stat"><b data-en="6<small>presets</small>">6<small>套</small></b><span data-en="Signature templates, one tap">网感模板，一键应用</span></div>
+        <div class="stat"><b data-en="5<small>tracks</small>">5<small>条</small></b><span data-en="Extra tracks to layer">附加音轨，自由叠加</span></div>
+        <div class="stat"><b>−16<small>LUFS</small></b><span data-en="Standard podcast loudness">播客标准响度输出</span></div>
+        <div class="stat"><b data-en="0<small>uploads</small>">0<small>上传</small></b><span data-en="Audio stays on device">音频始终留在本机</span></div>
       </div>
     </div>
   </section>
@@ -707,48 +742,48 @@
       <div class="sec-head">
         <div>
           <div class="sec-kicker">02 / Features</div>
-          <h2 class="sec-title">一整间录音棚，<br/>装进一块屏幕。</h2>
+          <h2 class="sec-title" data-en="A whole studio,<br/>inside one screen.">一整间录音棚，<br/>装进一块屏幕。</h2>
         </div>
-        <p class="sec-desc">不是功能堆叠，而是围绕“从一段录音到可发布的一集”重新组织的工作流。</p>
+        <p class="sec-desc" data-en="Not a pile of features, but a workflow rebuilt around one goal: from a raw recording to a publishable episode.">不是功能堆叠，而是围绕“从一段录音到可发布的一集”重新组织的工作流。</p>
       </div>
 
       <div class="bento">
         <div class="cell a">
           <span class="idx">01 / ENGINE</span>
-          <h3>端侧音频引擎</h3>
-          <p>自研 DSP 流水线：降噪、去齿音、均衡、压缩、停顿裁剪、响度归一，长音频流式处理不占爆内存。</p>
+          <h3 data-en="On-device audio engine">端侧音频引擎</h3>
+          <p data-en="A custom DSP pipeline — denoise, de-essing, EQ, compression, pause trimming and loudness normalization — streaming long audio without blowing up memory.">自研 DSP 流水线：降噪、去齿音、均衡、压缩、停顿裁剪、响度归一，长音频流式处理不占爆内存。</p>
           <div class="chip-row"><span class="chip">DENOISE</span><span class="chip">EQ</span><span class="chip">COMPRESS</span><span class="chip">LUFS</span></div>
           <div class="spec-wave" id="specWave"></div>
         </div>
         <div class="cell b">
           <span class="idx">02 / TIMELINE</span>
-          <h3>多音轨时间轴</h3>
-          <p>人声、音乐、附加音频分轨对齐；拖动、双端裁剪、播放头分割、单独音量与删除。</p>
+          <h3 data-en="Multi-track timeline">多音轨时间轴</h3>
+          <p data-en="Voice, music and extra audio aligned on separate lanes: drag, trim both ends, split at the playhead, adjust loudness or delete.">人声、音乐、附加音频分轨对齐；拖动、双端裁剪、播放头分割、单独音量与删除。</p>
           <div class="lane-vis"><div class="l1"></div><div class="l2"></div><div class="l3"></div></div>
         </div>
         <div class="cell c">
           <span class="idx">03 / TRANSCRIPT</span>
-          <h3>文字快剪</h3>
-          <p>离线中文转写，逐句定位。语气词、口头禅、重复与口误自动标出，删文字就是删声音。</p>
+          <h3 data-en="Text-based cutting">文字快剪</h3>
+          <p data-en="Offline Chinese transcription with sentence-level timing. Filler words, repeats and slips are flagged — delete text, delete sound.">离线中文转写，逐句定位。语气词、口头禅、重复与口误自动标出，删文字就是删声音。</p>
           <div class="tx-lines"><i></i><i></i><i class="cut"></i><i></i></div>
         </div>
         <div class="cell d">
           <span class="idx">04 / HOOK</span>
-          <h3>爆点前置</h3>
-          <p>自动识别高光片段，把最抓人的 20 秒复制到开头，重新渲染后立刻能试听。</p>
+          <h3 data-en="Hook first">爆点前置</h3>
+          <p data-en="Highlights are detected automatically, the most gripping 20 seconds copied to the top, re-rendered and ready to preview.">自动识别高光片段，把最抓人的 20 秒复制到开头，重新渲染后立刻能试听。</p>
           <div class="hook-viz" id="hookBars"></div>
         </div>
         <div class="cell e">
           <span class="idx">05 / EXPORT</span>
-          <h3>一键导出</h3>
-          <p>M4A / WAV 双格式，成品自动落到播客目录，直接分享或继续换模板。</p>
-          <div class="files"><span>M4A</span><span>WAV</span><em>→ 播客目录</em></div>
+          <h3 data-en="One-tap export">一键导出</h3>
+          <p data-en="M4A or WAV, saved straight to your podcast folder — share it or try another template.">M4A / WAV 双格式，成品自动落到播客目录，直接分享或继续换模板。</p>
+          <div class="files"><span>M4A</span><span>WAV</span><em data-en="→ Podcasts folder">→ 播客目录</em></div>
         </div>
         <div class="cell f">
           <span class="idx">06 / TEMPLATES</span>
-          <h3>网感模板</h3>
-          <p>按播客气质调好的人声链、音乐铺底与片头片尾，应用后直接听到成品。</p>
-          <a class="btn-ghost" href="#templates">查看 6 套模板 →</a>
+          <h3 data-en="Signature templates">网感模板</h3>
+          <p data-en="Voice chain, music bed, intro and outro tuned for a specific podcast mood — apply and hear the result instantly.">按播客气质调好的人声链、音乐铺底与片头片尾，应用后直接听到成品。</p>
+          <a class="btn-ghost" href="#templates"><span data-en="View all 6 templates →">查看 6 套模板 →</span></a>
         </div>
       </div>
     </div>
@@ -761,9 +796,9 @@
       <div class="sec-head">
         <div>
           <div class="sec-kicker">03 / Templates</div>
-          <h2 class="sec-title">六种声音气质，<br/>总有一种适合这期。</h2>
+          <h2 class="sec-title" data-en="Six sonic moods.<br/>One fits this episode.">六种声音气质，<br/>总有一种适合这期。</h2>
         </div>
-        <p class="sec-desc">每套模板都对应一种真实播客的听感：人声位置、背景音量、节奏与片头情绪，全部预设好。</p>
+        <p class="sec-desc" data-en="Each template mirrors how a real podcast sounds: vocal placement, music level, pacing and intro mood are all preset.">每套模板都对应一种真实播客的听感：人声位置、背景音量、节奏与片头情绪，全部预设好。</p>
       </div>
 
       <div class="templates">
@@ -771,54 +806,54 @@
           <span class="field" style="background:radial-gradient(120% 90% at 100% 0%,#8B7BFF,transparent 62%)"></span>
           <span class="tnum">T 01</span>
           <div class="glyph" style="background:rgba(139,123,255,.16)"><i style="height:8px;background:#8B7BFF"></i><i style="height:16px;background:#8B7BFF"></i><i style="height:23px;background:#8B7BFF"></i><i style="height:16px;background:#8B7BFF"></i><i style="height:8px;background:#8B7BFF"></i></div>
-          <h3>深夜漫谈</h3><div class="tagline">WARM · COMPANION</div>
-          <p>温暖贴近的人声，低音量钢琴铺底。适合睡前对谈、访谈与陪伴型节目。</p>
-          <div class="apply">应用模板 →</div>
+          <h3 data-en="Late Night Talk">深夜漫谈</h3><div class="tagline">WARM · COMPANION</div>
+          <p data-en="Warm, close vocals over quiet piano. For bedtime talks, interviews and companion shows.">温暖贴近的人声，低音量钢琴铺底。适合睡前对谈、访谈与陪伴型节目。</p>
+          <div class="apply" data-en="Apply template →">应用模板 →</div>
           <div class="glowbar" style="background:linear-gradient(90deg,#8B7BFF,transparent)"></div>
         </div>
         <div class="tpl">
           <span class="field" style="background:radial-gradient(120% 90% at 100% 0%,#4C7DFF,transparent 62%)"></span>
           <span class="tnum">T 02</span>
           <div class="glyph" style="background:rgba(76,125,255,.16)"><i style="height:9px;background:#4C7DFF"></i><i style="height:22px;background:#4C7DFF"></i><i style="height:14px;background:#4C7DFF"></i><i style="height:23px;background:#4C7DFF"></i><i style="height:9px;background:#4C7DFF"></i></div>
-          <h3>商业内参</h3><div class="tagline">SHARP · PROFESSIONAL</div>
-          <p>清晰靠前、去浑浊，科技脉冲式背景。适合商业分析、行业观察与知识输出。</p>
-          <div class="apply">应用模板 →</div>
+          <h3 data-en="Business Brief">商业内参</h3><div class="tagline">SHARP · PROFESSIONAL</div>
+          <p data-en="A forward, de-mudded voice over a tech pulse bed. For business analysis, industry watch and insight shows.">清晰靠前、去浑浊，科技脉冲式背景。适合商业分析、行业观察与知识输出。</p>
+          <div class="apply" data-en="Apply template →">应用模板 →</div>
           <div class="glowbar" style="background:linear-gradient(90deg,#4C7DFF,transparent)"></div>
         </div>
         <div class="tpl">
           <span class="field" style="background:radial-gradient(120% 90% at 100% 0%,#3BE8C8,transparent 62%)"></span>
           <span class="tnum">T 03</span>
           <div class="glyph" style="background:rgba(59,232,200,.16)"><i style="height:7px;background:#3BE8C8"></i><i style="height:14px;background:#3BE8C8"></i><i style="height:24px;background:#3BE8C8"></i><i style="height:14px;background:#3BE8C8"></i><i style="height:7px;background:#3BE8C8"></i></div>
-          <h3>知识电台</h3><div class="tagline">CLEAN · INTELLECTUAL</div>
-          <p>干净通透、高清晰度，轻电子铺底。适合单人讲解、课程与深度科普。</p>
-          <div class="apply">应用模板 →</div>
+          <h3 data-en="Knowledge Radio">知识电台</h3><div class="tagline">CLEAN · INTELLECTUAL</div>
+          <p data-en="Clean, transparent and crisp over light electronic pads. For solo explainers, courses and deep dives.">干净通透、高清晰度，轻电子铺底。适合单人讲解、课程与深度科普。</p>
+          <div class="apply" data-en="Apply template →">应用模板 →</div>
           <div class="glowbar" style="background:linear-gradient(90deg,#3BE8C8,transparent)"></div>
         </div>
         <div class="tpl">
           <span class="field" style="background:radial-gradient(120% 90% at 100% 0%,#FFA7B8,transparent 62%)"></span>
           <span class="tnum">T 04</span>
           <div class="glyph" style="background:rgba(255,167,184,.16)"><i style="height:8px;background:#FFA7B8"></i><i style="height:20px;background:#FFA7B8"></i><i style="height:12px;background:#FFA7B8"></i><i style="height:18px;background:#FFA7B8"></i><i style="height:8px;background:#FFA7B8"></i></div>
-          <h3>情绪电台</h3><div class="tagline">SOFT · HEALING</div>
-          <p>柔和贴近、低齿音，氛围合成器缓慢呼吸。适合情绪、治愈与独白。</p>
-          <div class="apply">应用模板 →</div>
+          <h3 data-en="Emotion Radio">情绪电台</h3><div class="tagline">SOFT · HEALING</div>
+          <p data-en="Soft and close with tame sibilance, ambient synths breathing slowly. For emotion, healing and monologues.">柔和贴近、低齿音，氛围合成器缓慢呼吸。适合情绪、治愈与独白。</p>
+          <div class="apply" data-en="Apply template →">应用模板 →</div>
           <div class="glowbar" style="background:linear-gradient(90deg,#FFA7B8,transparent)"></div>
         </div>
         <div class="tpl">
           <span class="field" style="background:radial-gradient(120% 90% at 100% 0%,#FFC46B,transparent 62%)"></span>
           <span class="tnum">T 05</span>
           <div class="glyph" style="background:rgba(255,196,107,.16)"><i style="height:10px;background:#FFC46B"></i><i style="height:16px;background:#FFC46B"></i><i style="height:22px;background:#FFC46B"></i><i style="height:16px;background:#FFC46B"></i><i style="height:10px;background:#FFC46B"></i></div>
-          <h3>轻松三人行</h3><div class="tagline">PLAYFUL · CHAT</div>
-          <p>明亮自然、轻谐波，跳跃律动背景。适合多人对谈、闲聊与轻综艺。</p>
-          <div class="apply">应用模板 →</div>
+          <h3 data-en="Easy Trio">轻松三人行</h3><div class="tagline">PLAYFUL · CHAT</div>
+          <p data-en="Bright and natural with light harmonics and a bouncy groove. For group chats and casual shows.">明亮自然、轻谐波，跳跃律动背景。适合多人对谈、闲聊与轻综艺。</p>
+          <div class="apply" data-en="Apply template →">应用模板 →</div>
           <div class="glowbar" style="background:linear-gradient(90deg,#FFC46B,transparent)"></div>
         </div>
         <div class="tpl">
           <span class="field" style="background:radial-gradient(120% 90% at 100% 0%,#FF8A6B,transparent 62%)"></span>
           <span class="tnum">T 06</span>
           <div class="glyph" style="background:rgba(255,138,107,.16)"><i style="height:9px;background:#FF8A6B"></i><i style="height:24px;background:#FF8A6B"></i><i style="height:15px;background:#FF8A6B"></i><i style="height:21px;background:#FF8A6B"></i><i style="height:9px;background:#FF8A6B"></i></div>
-          <h3>真实故事</h3><div class="tagline">IMMERSIVE · NARRATIVE</div>
-          <p>厚实叙事、空间感，电影氛围铺底。适合真实故事、纪实与口述。</p>
-          <div class="apply">应用模板 →</div>
+          <h3 data-en="True Story">真实故事</h3><div class="tagline">IMMERSIVE · NARRATIVE</div>
+          <p data-en="A deep narrative tone with space and a cinematic bed. For true stories, documentaries and oral history.">厚实叙事、空间感，电影氛围铺底。适合真实故事、纪实与口述。</p>
+          <div class="apply" data-en="Apply template →">应用模板 →</div>
           <div class="glowbar" style="background:linear-gradient(90deg,#FF8A6B,transparent)"></div>
         </div>
       </div>
@@ -832,15 +867,15 @@
       <div class="sec-head">
         <div>
           <div class="sec-kicker">04 / Workflow</div>
-          <h2 class="sec-title">四步，从录音到发布。</h2>
+          <h2 class="sec-title" data-en="Four steps,<br/>recording to release.">四步，从录音到发布。</h2>
         </div>
-        <p class="sec-desc">不需要学音频软件。导入或录制之后，剩下的交给模板和时间轴。</p>
+        <p class="sec-desc" data-en="No audio software to learn. Import or record, then leave the rest to templates and the timeline.">不需要学音频软件。导入或录制之后，剩下的交给模板和时间轴。</p>
       </div>
       <div class="flow">
-        <div class="step"><span class="node"></span><div class="n">STEP 01</div><h3>导入 / 录制</h3><p>选择手机里的音频，或直接开录。自动完成时长、采样率与响度分析。</p></div>
-        <div class="step"><span class="node"></span><div class="n">STEP 02</div><h3>选一个模板</h3><p>按节目气质挑模板，人声链、背景音乐、片头与转场一次到位。</p></div>
-        <div class="step"><span class="node"></span><div class="n">STEP 03</div><h3>精修</h3><p>多音轨拖动与裁剪、文字快剪删口癖、爆点前置、音量与降噪微调。</p></div>
-        <div class="step"><span class="node"></span><div class="n">STEP 04</div><h3>导出</h3><p>M4A / WAV 一键导出，−16 LUFS 响度，直接保存或分享。</p></div>
+        <div class="step"><span class="node"></span><div class="n">STEP 01</div><h3 data-en="Import / Record">导入 / 录制</h3><p data-en="Pick an audio file on your phone or record directly. Duration, sample rate and loudness are analyzed automatically.">选择手机里的音频，或直接开录。自动完成时长、采样率与响度分析。</p></div>
+        <div class="step"><span class="node"></span><div class="n">STEP 02</div><h3 data-en="Pick a template">选一个模板</h3><p data-en="Choose by show mood. Voice chain, music bed, intro and transitions are set at once.">按节目气质挑模板，人声链、背景音乐、片头与转场一次到位。</p></div>
+        <div class="step"><span class="node"></span><div class="n">STEP 03</div><h3 data-en="Refine">精修</h3><p data-en="Drag and trim tracks, cut filler by text, move the hook up front, tweak volume and denoise.">多音轨拖动与裁剪、文字快剪删口癖、爆点前置、音量与降噪微调。</p></div>
+        <div class="step"><span class="node"></span><div class="n">STEP 04</div><h3 data-en="Export">导出</h3><p data-en="One-tap M4A / WAV at −16 LUFS. Save locally or share.">M4A / WAV 一键导出，−16 LUFS 响度，直接保存或分享。</p></div>
       </div>
     </div>
   </section>
@@ -851,21 +886,21 @@
       <div class="sweep"></div>
       <div class="dl-left">
         <div class="k">Download for Android</div>
-        <h2>下一集，<br/>就在你的手机里完成。</h2>
-        <p>下载 PodFlow，导入第一段录音，选一个模板，<br/>几分钟后就能听到可发布的一集。</p>
+        <h2 data-en="Your next episode,<br/>made on your phone.">下一集，<br/>就在你的手机里完成。</h2>
+        <p data-en="Download SONAIVO, import your first recording, pick a template,<br/>and hear a publishable episode in minutes.">下载声作 SONAIVO，导入第一段录音，选一个模板，<br/>几分钟后就能听到可发布的一集。</p>
         <div class="dl-actions">
-          <a class="btn-primary" href="https://github.com/Aiven66/podflow/releases/download/v1.0.0/PodFlow-v1.0-release.apk" download>
-            下载 APK · v1.0
+          <a class="btn-primary" href="https://github.com/Aiven66/podflow/releases/download/v1.3.0/SONAIVO-v1.3.0-release.apk" download>
+            <span data-en="Download APK · v1.3.0">下载 APK · v1.3.0</span>
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8m0 0L3.5 5.5M7 9l3.5-3.5M2 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="btn-ghost" href="mailto:aiven666@126.com">联系我们</a>
+          <a class="btn-ghost" href="mailto:aiven666@126.com"><span data-en="Contact us">联系我们</span></a>
         </div>
-        <div class="dl-meta"><span>ANDROID 9.0+</span><span>115 MB · 含离线语音模型</span><span>端侧处理 · 邮箱验证即可使用</span></div>
+        <div class="dl-meta"><span>ANDROID 9.0+</span><span data-en="115 MB · offline speech model included">115 MB · 含离线语音模型</span><span data-en="On-device · email verification to start">端侧处理 · 邮箱验证即可使用</span></div>
       </div>
       <div class="dl-side">
         <div class="dl-ring"></div>
         <div class="dl-mark"><i style="height:28px"></i><i style="height:50px"></i><i style="height:70px"></i><i style="height:50px"></i><i style="height:28px"></i></div>
-        <div class="dl-badge">APK · v1.0 正式版 · 115 MB</div>
+        <div class="dl-badge" data-en="APK · v1.3.0 Stable · 115 MB">APK · v1.3.0 正式版 · 115 MB</div>
       </div>
     </div>
   </div>
@@ -875,14 +910,15 @@
   <div class="wrap foot-grid">
     <div class="foot-left">
       <span class="mark" style="width:30px;height:30px;border-radius:10px"><i></i><i></i><i></i><i></i><i></i></span>
-      <span><b style="font-size:12px;letter-spacing:.3em">PODFLOW</b><small>AI PODCAST STUDIO</small></span>
+      <span><b style="font-size:12px;letter-spacing:.3em" data-en="SONAIVO">声作</b><small data-en="AI PODCAST STUDIO">AI 播客工作室</small></span>
     </div>
     <div class="foot-links">
-      <a href="#value">核心价值</a><a href="#features">功能</a><a href="#templates">模板</a><a href="#download">下载</a>
+      <a href="#value" data-en="Core Value">核心价值</a><a href="#features" data-en="Features">功能</a><a href="#templates" data-en="Templates">模板</a><a href="#download" data-en="Download">下载</a>
+      <a href="legal/privacy.html" data-en="Privacy">隐私政策</a><a href="legal/terms.html" data-en="Terms">服务条款</a>
     </div>
-    <div class="copyright">© 2026 PODFLOW · MADE ON DEVICE</div>
+    <div class="copyright"><span data-en="Create Your Sound.">让每一种声音，都成为作品。</span> · <span data-en="© 2026 SONAIVO · MADE ON DEVICE">© 2026 声作 SONAIVO · MADE ON DEVICE</span></div>
   </div>
-  <div class="wrap"><div class="foot-word">PODFLOW</div></div>
+  <div class="wrap"><div class="foot-word">SONAIVO</div></div>
 </footer>
 
 <script>
@@ -960,6 +996,37 @@
   mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     mobileMenu.classList.remove('open');
   }));
+
+  // ── 中英文切换 ─────────────────────────────
+  const META = {
+    zh: {
+      title: '声作 SONAIVO · 让每一种声音，都成为作品。',
+      desc: '声作 SONAIVO 是端侧 AI 播客工作室：降噪、人声美化、多音轨剪辑、网感模板与一键导出，全部在手机本地完成。'
+    },
+    en: {
+      title: 'SONAIVO · Create Your Sound.',
+      desc: 'SONAIVO is an on-device AI podcast studio: denoise, voice polish, multi-track editing, signature templates and one-tap export — all on your phone.'
+    }
+  };
+  const i18nNodes = Array.from(document.querySelectorAll('[data-en]'));
+  i18nNodes.forEach(el => { el.dataset.zh = el.innerHTML; });
+  const langBtns = document.querySelectorAll('[data-set-lang]');
+  const metaDesc = document.querySelector('meta[name="description"]');
+
+  function setLang(lang) {
+    const en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    i18nNodes.forEach(el => { el.innerHTML = en ? el.dataset.en : el.dataset.zh; });
+    langBtns.forEach(b => b.classList.toggle('on', b.dataset.setLang === lang));
+    document.title = META[en ? 'en' : 'zh'].title;
+    if (metaDesc) metaDesc.setAttribute('content', META[en ? 'en' : 'zh'].desc);
+    try { localStorage.setItem('sonaivo-lang', lang); } catch (e) {}
+  }
+  langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  let savedLang = 'zh';
+  try { savedLang = localStorage.getItem('sonaivo-lang') === 'en' ? 'en' : 'zh'; } catch (e) {}
+  if (savedLang === 'en') setLang('en');
 </script>
 </body>
 </html>
