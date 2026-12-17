@@ -42,7 +42,7 @@
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
     --sans:"Helvetica Neue","Inter",-apple-system,Arial,sans-serif;
   }
-  html[lang="en"] h1{font-size:clamp(32px,4.3vw,62px);line-height:1.06;letter-spacing:-.01em}
+  html[lang="en"] h1{font-size:clamp(38px,5.2vw,76px);line-height:1.06;letter-spacing:-.01em}
   html[lang="en"] .sec-title{font-size:clamp(30px,3.7vw,50px)}
   html[lang="en"] .brand b{letter-spacing:.2em}
   html[lang="en"] .band-track span{font-size:21px}
@@ -150,16 +150,13 @@
   @keyframes beat{0%{box-shadow:0 0 0 0 rgba(59,232,200,.55)}
     70%{box-shadow:0 0 0 12px rgba(59,232,200,0)}100%{box-shadow:0 0 0 0 rgba(59,232,200,0)}}
 
-  h1{font-family:var(--serif);font-weight:700;font-size:clamp(42px,6.2vw,92px);
-    line-height:1.06;letter-spacing:.005em;margin-top:30px}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.2vw,76px);
+    line-height:1.1;letter-spacing:.005em;margin-top:30px}
   h1 span{display:block}
   h1 em{position:relative;color:var(--mint);text-shadow:0 0 60px rgba(59,232,200,.35)}
   h1 em:after{content:"";position:absolute;left:-2px;right:-2px;bottom:.08em;height:.16em;
     background:linear-gradient(90deg,rgba(59,232,200,.32),rgba(59,232,200,0));z-index:-1;border-radius:4px}
   h1 .end-dot{color:var(--mint)}
-  .h1-note{display:inline-block;margin-left:24px;vertical-align:middle;
-    font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--faint);font-weight:400;
-    border-left:1px solid rgba(255,255,255,.14);padding-left:16px;line-height:1.6;white-space:nowrap}
   .hero-sub{margin-top:30px;font-size:15px;line-height:2;color:var(--sub);max-width:480px}
   .hero-actions{display:flex;align-items:center;gap:14px;margin-top:38px;flex-wrap:wrap}
   .btn-primary{position:relative;display:inline-flex;align-items:center;gap:10px;height:56px;
@@ -498,9 +495,8 @@
   @media (max-width:640px){
     .wrap{padding:0 20px}
     section{padding:84px 0}
-    h1{font-size:40px;margin-top:24px}
+    h1{font-size:34px;margin-top:24px}
     html[lang="en"] h1{font-size:32px}
-    .h1-note{display:none}
     .sec-title{font-size:28px}
     .hero-sub{font-size:13.5px;margin-top:24px}
     .hero-actions{margin-top:30px}
@@ -609,11 +605,10 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div class="kicker"><i class="pulse-dot"></i><span data-en="Create Your Sound.">让每一种声音，都成为作品。</span></div>
+        <div class="kicker"><i class="pulse-dot"></i><span data-en="Podcast, made on device">端侧完成，无需上传</span></div>
         <h1>
-          <span data-en="Turn a conversation">把一次对话</span>
-          <span data-en="into an <em>episode</em>">做成<em>能发布</em>的</span>
-          <span data-en="ready to ship<i class='end-dot'>.</i><b class='h1-note'>ONE TAKE →<br/>ONE EPISODE</b>">一集<i class="end-dot">。</i><b class="h1-note">ONE TAKE →<br/>ONE EPISODE</b></span>
+          <span data-en="Create Your">让每一种声音，</span>
+          <span data-en="<em>Sound.</em>">都成为<em>作品</em><i class="end-dot">。</i></span>
         </h1>
         <p class="hero-sub" data-en="SONAIVO is an on-device AI podcast studio. Denoise, voice polish, multi-track editing, signature templates and loudness-normalized export — all on your phone. Your voice never leaves it.">声作 SONAIVO 是端侧 AI 播客工作室。降噪、人声美化、多音轨剪辑、网感模板与响度导出，全部在手机本地完成——你的声音，不需要上传。</p>
         <div class="hero-actions">
